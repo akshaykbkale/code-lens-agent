@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-base: #FFFEF9;
+  --bg-surface: #FAF9F6;
+  --bg-elevated: #F2F0EB;
+  --bg-muted: #EAE8E3;
+  --border: #E2DED8;
+  --border-strong: #CCC8C1;
+  --text-primary: #0C0A09;
+  --text-secondary: #44403C;
+  --text-muted: #78716C;
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-glow: #C2410C12;
+  --success: #15803D;
+  --warning: #B45309;
+  --error: #DC2626;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-base);
+}
+
+/* Dot-grid background */
+.dot-grid {
+  background-image: radial-gradient(circle, #0C0A0910 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CCC8C1; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #A8A29E; }
+::selection { background: #C2410C20; color: #0C0A09; }
+
+@keyframes accent-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #C2410C40; }
+  50% { box-shadow: 0 0 0 8px #C2410C00; }
+}
+.accent-pulse { animation: accent-pulse 2s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #0C0A0908, transparent);
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Code font */
+code, pre, .mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Markdown prose */
+.prose { color: var(--text-secondary); max-width: none; }
+.prose p { margin: 0.6em 0; line-height: 1.75; color: var(--text-secondary); }
+.prose strong { color: var(--text-primary); font-weight: 700; }
+.prose a { color: var(--success); text-decoration: none; }
+.prose a:hover { text-decoration: underline; }
+.prose code {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.82em;
+  color: #15803D;
+  font-family: 'JetBrains Mono', monospace;
+}
+.prose pre {
+  background: #1C1917 !important;
+  border: 1px solid #44403C;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1em 0;
+  padding: 0 !important;
+}
+.prose pre code { background: none; border: none; padding: 0; color: inherit; font-size: 0.85em; }
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 1em 0;
+}
+
+/* Custom list classes set by ReactMarkdown component overrides */
+.md-ul { list-style: none; }
+.md-ul > li { position: relative; padding-left: 0.25em; }
+.md-ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+.md-ol { list-style: decimal; }
+.md-ol > li { padding-left: 0.25em; }
+.md-ol > li::marker { color: var(--accent); font-weight: 500; }
